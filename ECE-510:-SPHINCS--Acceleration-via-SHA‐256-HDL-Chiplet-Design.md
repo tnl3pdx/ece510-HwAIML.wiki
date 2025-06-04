@@ -1,0 +1,1 @@
+The goal of this project is to design and test a chiplet design for SHA-256 hashing function to accelerate SPHINCS+. 
