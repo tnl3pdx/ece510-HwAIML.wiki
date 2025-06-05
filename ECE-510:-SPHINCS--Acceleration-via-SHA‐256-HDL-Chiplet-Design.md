@@ -9,6 +9,7 @@ The goal of this project is to design and test a chiplet design for SHA-256 hash
 
 This wiki will be organized by pages that address each of these sections. For additional documentation, I also made log books with more details of my approach and design choices. But this wiki will show a high-level view of the overall project implementation.
 
+### [Back to Navigation Menu](https://github.com/tnl3pdx/ece510-HwAIML/wiki/Navigation-Menu)
 
 # Related Challenges
 The following challenges related to this project are listed below. In each directory, a README addresses the goal of each challenge, and the logs from these challenges have been organized in this wiki:
