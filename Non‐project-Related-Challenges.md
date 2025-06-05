@@ -1,1 +1,0 @@
-These challenges below are not related to the project, but serve as learning opportunities throughout the term.
