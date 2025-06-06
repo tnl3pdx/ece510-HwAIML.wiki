@@ -28,6 +28,37 @@ There were some more details that I wanted to profile to know how to design my H
 1. The max message length that is the SPHINCS+ algorithm generates and passes to the hash function.
 2. The execution time of a single hash function for a 1024-character message.
 
+***
 
-For the max message length, I tested a small file to sign, and a large file to sign. 
+For the max message length, I tested a small file to sign and a large file to sign. This metric is important to know since this determines how large of a message buffer I need for my HDL design.
+
+> For the short file which was around 1 KB, the longest input message to the hash function was 608 characters long, which was consistent for the signing and verifying functions.
+> ![image](https://github.com/user-attachments/assets/8ebfcdb9-ccb9-48fc-bbc6-09d9bcbf8c48)
+> ![image](https://github.com/user-attachments/assets/a4411dd6-42ba-436b-a3d4-edff5cd03f9d)
+
+> For the long file which was around 1.023 GB, the longest input message to the hash function was 608 characters long, which was consistent for the signing and verifying functions.
+> ![image](https://github.com/user-attachments/assets/07706524-6abd-426d-a1be-7d8da597e7a3)
+> ![image](https://github.com/user-attachments/assets/97af93f6-fbe1-4045-922b-f902282f07bd)
+
+Surprisingly, the SPHINCS+ algorithm's use of SHA-256 seems to have a fixed message length of 608 characters. This means I can make an array of 1024 items to hold each 8-bit character, which will be plenty for the algorithm to use. I chose 1024 items to keep the convention of memory arrays being powers of 2, so it is easier to address the memory array using a binary address. 
+
+***
+
+As for the execution time of the hash function, I tested the hash function from the hashlib Python package to see how long a 1024 message takes to process. The source code for this can be found here: [Source Code](https://github.com/tnl3pdx/ece510-HwAIML/blob/main/challenges/challenge-9/sphincs_plus/sha256test.py)
+
+In my later designs, I found that due to the 64-bit number that gets appended to the message block, the real max message length to fill the message buffer is actually 1015 characters, since 9 of those characters are allocated for the algorithm's use. So for testing, I used a 1015-character message to hash, and the following call graph was created:
+
+![image](https://github.com/user-attachments/assets/e77579a5-24be-448d-beec-ccb8887238ab)
+
+
+
+
+
+
+
+
+
+
+
+
 
