@@ -7,52 +7,48 @@ The goal of this project is to design and test a chiplet design for SHA-256 hash
 - Apply co-design and an iterative approach to improve the design throughout the term
 - Evaluate the performance of the final system (SW + HW + communication) and provide evidence that the HW implementation is faster than the SW implementation.
 
-This wiki will be organized by pages that address each of these sections. For additional documentation, I also made log books with more details of my approach and design choices. But this wiki will show a high-level view of the overall project implementation.
+This page will address the requirements listed above. For additional documentation, I also made a page for my condensed documentation from the challenges, which I may reference in this page.
 
+### [To Additional Project Documentation](https://github.com/tnl3pdx/ece510-HwAIML/wiki/Project-Documentation-Overview)
 ### [Back to Navigation Menu](https://github.com/tnl3pdx/ece510-HwAIML/wiki/Navigation-Menu)
 
-# Related Challenges
-The following challenges related to this project are listed below. In each directory, a README addresses the goal of each challenge, and the logs from these challenges have been organized in this wiki:
+# What is SPHINCS+?
 
-1. Challenge 9
-1. Challenge 12
-1. Challenge 15
-1. Challenge 18
-1. Challenge 21
-1. Challenge 25
+SPHINCS+ is an encrypted signature scheme designed as a post-quantum signature method. The algorithm utilizes tree structures and uses hashing as its main function. Since I was intrigued by this method being proposed as a post-quantum solution, I wanted to find ways to accelerate this algorithm. 
 
-# Project Documentation
+## What have others done?
 
-## Challenge 9
-In this challenge, I start searching for an algorithm/workload that I would like to accelerate using a hardware implementation. Through this challenge, I went through 2 additional iterations of project searching before I landed on my finalized project idea, which is to make an accelerator chip for the SHA-256 algorithm for SPHINCS+.
+In 2021, a SPHINCS+ co-processor was developed through an HDL implementation on an FPGA. 
 
-### Iteration #1: RL-based PCB Layout Optimizer
+> Q. Berthet, A. Upegui, L. Gantel, A. Duc and G. Traverso, "An Area-Efficient SPHINCS+ Post-Quantum Signature Coprocessor," 2021 IEEE International Parallel and Distributed Processing Symposium Workshops (IPDPSW), Portland, OR, USA, 2021, pp. 180-187, doi: 10.1109/IPDPSW52791.2021.00034. keywords: {Distributed processing;Quantum computing;Embedded systems;Small satellites;Standardization;Hardware;Nanoscale devices;FPGA;SPHINCS+;post-quantum cryptography;hash-based signature schemes},
 
-In my first iteration, I found a repository for RL-based component layout optimization called [RL PCB](https://github.com/LukeVassallo/RL_PCB). When I first attempted to follow the README from the RL_PCB repo. There were several issues with the installation and setup of the repo.
+# Software Implementation of SPHINCS+
 
-- Since the repo is nearly 2 years old, a lot of version dependencies have changed. This caused a lot of issues with using the Git repository, and it needed to be cleaned up to get it working properly.
-- The repo uses some binaries that are stored on the creator’s GitLab, which is locked. I can pull from it, but some of the binaries have some issues compiling, which was rooted in a missing library import for a uint_16t as a type.
-- Also, due to the changes in the binaries, their names also changed. Thus, I had to scrape around the scripts to find any inconsistencies in file names to get the experiments to work.
+For my initial approach, I wanted to generate a SPHINCS+ class using an LLM for my software implementation. I spent some time trying to get the algorithm to work and I was able to get my WOTS+ function to work. However, my FORS function implementation had trouble with producing the correct hash. (ADD REFERENCE). 
 
-After solving these issues, I tried to run the model for several hours to see if I could get a trained model that I could visualize, but I realized that training the agents for this particular application takes a lot of time. Looking at the paper provided by the repository, it can take 3-4 hours of training for a single run, and my kernel was killing the process due to resource starvation. 
+Since I did not have much time after 2 failed attempts with other project ideas, I looked for an open-source SPHINCS+ repository. I found a Python version of SPHINCS+ from [tottifi](https://github.com/tottifi) which can be found here: https://github.com/tottifi/sphincs-python. I used this code as my basis, so that I could get an understanding of what the main bottleneck of the algorithm is in software. 
 
-After talking with Prof. Teuscher about the problems I was facing, he recommended that I look for another workload that would not be too intensive to run, and pretrained agents may be used to reduce training time.
+## Profiling the Bottleneck
 
-### Iteration #2: RL Car Racing
+Using my knowledge from prior challenges and past iterations, I found the best way to profile was to create a profile class that uses decorators to profile certain functions in a codebase. I attached decorators to the sign and verify functions from the SPHINCS+ class. When running these functions, I was able to generate a call graph and profiling data to see which functions were called the most and what took the most execution time.
 
-After my first failed attempt in my first iteration, I still wanted to do a project related to some kind of ML workload using reinforcement learning. I knew that I had to scale down my project when I saw that RL-based car driving could be a good candidate. OpenAI has a powerful library of environments packaged in their library called Gymnasium.
+(ADD PROFILING RESULTS)
 
-To start, I asked my LLM about
+These results show that the hash function consumed the most time and was also called the most out of all the functions in the SPHINCS+ class. The SPHINCS+ class utilizes a SHA-256 hashing function to hash messages, and I decided that this was the component that I wanted to accelerate using an HDL implementation.
 
-**Can you provide me with a Python program that initializes a gymnasium environment for car racing, trains the model with a parameterized timestep, and outputs the agent binary in the same directory?**
+# HDL Design
 
-![image](https://github.com/user-attachments/assets/7ac31ef8-6f99-498c-9c8f-99f30f697591)
+My choice of HDL is SystemVerilog (SV) since I am accustomed to SV through prior classes. To begin development, I needed to understand fully how this algorithm works. From searching online, I found a very useful website that helps visualize the SHA-256 algorithm created by [dmarman](https://github.com/dmarman). 
+
+Website Link: https://sha256algorithm.com/
+
+## General Algorithm
+
+The basis of SHA-256 is that you take an input message and load it into a message block. The message block maintains a length that is a multiple of 512. At the end of this message block, the algorithm puts a 32-bit integer of the total length of the original message. After this, the message block is broken up into chunks of 512 characters (or 16 lines). At the end of each chunk, there is a 64-bit integer that gets appended. Each chunk is loaded into a schedule that holds 64 lines, and an extension algorithm uses the message to produce the remaining 48 lines. Once the extension is done, the algorithm goes line-by-line through the message schedule and uses a variety of functions to update a set of working variables initialized with certain values. Once all lines have been scanned, the working variables are added to the current hash variables. If there are any other chunks in the queue, then those chunks are processed in the same way as the first, where at the end of each block, the working variables are added to the same current hash variables. After all blocks have been computed, 
 
 
-### Profiling
 
-During my iteration with RL PCB, I wanted to start finding ways to profile my program. To do this, I asked my LLM the following prompt:
+# Block Diagram
 
-**How can you profile a program that starts using a shell script that calls other Python programs? I want to make a Python program to be able to elapse time and profile the programs executed under the shell script.**
+![image](https://github.com/user-attachments/assets/ac81ad3d-e899-4c82-9f8e-c290010f427b)
 
-The program that was produced was not something I kept 
