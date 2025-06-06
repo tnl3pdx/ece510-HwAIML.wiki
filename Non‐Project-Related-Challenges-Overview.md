@@ -2,7 +2,7 @@
 
 This page is dedicated to the challenges completed over the term, which are not related to the final project. 
 
-### [Back to Navigation Menu](https://github.com/tnl3pdx/ece510-HwAIML/wiki/Navigation-Menu)
+### [Back to Navigation Menu](https://github.com/tnl3pdx/ece510-HwAIML/wiki/)
 
 ## Related Challenges
 
