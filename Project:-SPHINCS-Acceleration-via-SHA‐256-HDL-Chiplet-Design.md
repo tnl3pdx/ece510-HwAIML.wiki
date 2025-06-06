@@ -10,7 +10,7 @@ The goal of this project is to design and test a chiplet design for SHA-256 hash
 This page will address the requirements listed above. For additional documentation, I also made a page for my condensed documentation from the challenges, which I may reference in this page.
 
 ### [To Additional Project Documentation](https://github.com/tnl3pdx/ece510-HwAIML/wiki/Project-Documentation-Overview)
-### [Back to Navigation Menu](https://github.com/tnl3pdx/ece510-HwAIML/wiki/Navigation-Menu)
+### [Back to Navigation Menu](https://github.com/tnl3pdx/ece510-HwAIML/wiki)
 
 # What is SPHINCS+?
 
