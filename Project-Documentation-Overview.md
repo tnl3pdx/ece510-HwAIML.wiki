@@ -1,12 +1,12 @@
-# Documentation Breakdown
-This README will contain documentation for various challenges related to the project section of the repository. The following challenges will be documented here:
+# Related Challenges
+The following challenges related to this project are listed below. In each directory, a README addresses the goal of each challenge, and the logs from these challenges have been organized in this wiki:
 
-  1. Challenge 9
-  2. Challenge 12
-  3. Challenge 15
-  4. Challenge 18
-  5. Challenge 21
-  6. Challenge 25
+1. Challenge 9
+1. Challenge 12
+1. Challenge 15
+1. Challenge 18
+1. Challenge 21
+1. Challenge 25
 
 # Project Documentation
 
