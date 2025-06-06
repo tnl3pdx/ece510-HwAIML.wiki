@@ -1,1 +1,39 @@
-Test
+# HDL Design
+
+My choice of HDL is SystemVerilog (SV) since I am accustomed to SV through prior classes. To begin development, I needed to understand fully how this algorithm works. From searching online, I found a very useful website that helps visualize the SHA-256 algorithm created by [dmarman](https://github.com/dmarman). 
+
+Website Link: https://sha256algorithm.com/
+
+## General Algorithm
+
+The basis of SHA-256 is that you take an input message and load it into a message block. The message block maintains a length that is a multiple of 512. At the end of this message block, the algorithm puts a 32-bit integer of the total length of the original message. After this, the message block is broken up into chunks of 512 characters (or 16 lines). At the end of each chunk, there is a 64-bit integer that gets appended. Each chunk is loaded into a schedule that holds 64 lines, and an extension algorithm uses the message to produce the remaining 48 lines. Once the extension is done, the algorithm goes line-by-line through the message schedule and uses a variety of functions to update a set of working variables initialized with certain values. Once all lines have been scanned, the working variables are added to the current hash variables. If there are any other chunks in the queue, then those chunks are processed in the same way as the first, where at the end of each block, the working variables are added to the same current hash variables. After all blocks have been computed, the final hash values are concatenated together to produce the 256-bit hash.
+
+## Algorithm to HDL Description
+
+Based on this description of SHA-256, I know that a top module is needed to serve as a container for all the other modules. Inside this top module, I need a controller to prep the message block, and some kind of loop to iterate through each of these 
+
+### First Iteration
+
+Before I figured out a good final design for the HDL description, I first simply made two modules: the message controller and the compression loop using the following prompt:
+
+> Generate me a full implementation of SHA-256 in SystemVerilog using multiple submodules. Create a memory buffer in the top module to contain the message buffer. Create the following modules: 
+
+> A message controller that takes in 8-bit chunk inputs to save to the memory buffer per clock until the end of file is reached. Keep count of the number of bits saved using a counter. Once the end of file is reached, append a 1 to the buffer, pad the memory buffer, and save the counter value to the end of the message buffer as a 64-bit endian integer to extend the block to a multiple of 512. Compute the number of blocks present in the memory module and output an 8-bit signal indicating the number of blocks present. When the compression loop requests memory from the memory buffer with an address (word addressable), output 32 bits per cycle (read 4 bytes at a time).
+
+> A compression loop that loads in 16 32-bit words from the memory buffer to a new memory module formatted for 64 words total (32 bits per word). Iterate the loop per block indicated by the message controller.
+> Calculate the reset of the message schedule based on the SHA256 algorithm.
+> For every line in the message schedule, update the working variables using k constants and helper functions
+> Once all 64 words are iterated through, check if there are any other blocks available from the message controller. Iterate through the loop again with those values.
+> Once all blocks have been processed, append the working hash variables into one 256-bit value and return this to the top module.
+
+As for the testbench, I asked the LLM the following prompt:
+
+> Generate me a testbench to test my SHA256 module in SystemVerilog that takes an example string and passes each character of the string to the SHA256 dut every clock with the data valid signal asserted. Once the end of the string is reached, signal the end of file signal high. Keep cycling until the hash_valid signal is asserted high and save the data outputted from the dut 
+
+However, I found some problems with this implementation once I moved to simulation, which is detailed in my log (ADD REFERENCE). 
+
+After a lot of manual troubleshooting with the assistance of an LLM, I was able to get a design that could produce the expected hash value.
+
+## Iteration #2: Fixing array length
+
+After attempting synthesis with this design to see if I could get some useful metrics, I encountered some issues regarding routing congestion.
