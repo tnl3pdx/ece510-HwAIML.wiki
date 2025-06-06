@@ -1,4 +1,4 @@
-## [Back to Main Project Page](https://github.com/tnl3pdx/ece510-HwAIML/wiki/Project:-SPHINCS-Acceleration-via-SHA%E2%80%90256-HDL-Chiplet-Design)
+[Back to Main Project Page](https://github.com/tnl3pdx/ece510-HwAIML/wiki/Project:-SPHINCS-Acceleration-via-SHA%E2%80%90256-HDL-Chiplet-Design)
 # Software Implementation of SPHINCS+
 
 For my initial approach, I wanted to generate a SPHINCS+ class using an LLM for my software implementation. I spent some time trying to get the algorithm to work and I was able to get my WOTS+ function to work. However, my FORS function implementation had trouble with producing the correct hash. (ADD REFERENCE). 
