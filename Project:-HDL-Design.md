@@ -14,7 +14,7 @@ The basis of SHA-256 is that you take an input message and load it into a messag
 
 Based on this description of SHA-256, I know that a top module is needed to serve as a container for all the other modules. Inside this top module, I need a controller to prep the message block, and some kind of loop to iterate through each of these 
 
-### First Iteration
+### Iteration #1: Initial Design
 
 Before I figured out a good final design for the HDL description, I first simply made two modules: the message controller and the compression loop using the following prompt:
 
@@ -38,4 +38,27 @@ After a lot of manual troubleshooting with the assistance of an LLM, I was able 
 
 ## Iteration #2: Fixing array length
 
-After attempting synthesis with this design to see if I could get some useful metrics, I encountered some issues regarding routing congestion.
+After attempting synthesis with this design to see if I could get some useful metrics, I encountered some issues regarding routing congestion. Openlane seems to struggle a lot in this stage of the process, and I needed to find why this was happening. I asked the LLM the following prompt in my investigation:
+
+>I am attempting to synthesize my design using openlane2, but it fails due to high routing congestion. Is there something in my design that I should optimize? Or what openlane2 options should I add to optimize the process?
+
+The LLM suggested the following steps:
+
+![image](https://github.com/user-attachments/assets/c074de16-efcd-4ace-a0ca-5ac8b817b0ed) 
+![image](https://github.com/user-attachments/assets/87944fd3-59c1-4242-a630-77bc25aeadce)
+
+I was interested in the macro path, so I asked the LLM:
+
+>Does Openlane2 have support to create block RAMS or something like a ROM?
+
+![image](https://github.com/user-attachments/assets/bdbcf29e-a50c-467e-a1f9-655ba459665b)
+
+I did some online searching for OpenRAM, and it seems to be a tool for creating memory macros that I could use in OpenLane. I expand this more in my HDL Synthesis, which can be found [here](https://github.com/tnl3pdx/ece510-HwAIML/wiki/Project:-Synthesis-of-HDL-Design#trying-out-openram). For a quick summary of the events describe in that section, I could not get OpenRAM to generate macros for custom-sized configurations (others have had this [issue](https://github.com/VLSIDA/OpenRAM/issues/228) as well), and their ROM creation is still under development.
+
+Instead of looking for options in the synthesis side, I wanted to see if I could optimize parts in my design. Going back to my code, I realized that I used a lot of large registers to hold things such as my message buffer array, message scheduler array, and my k-value ROM array. I suspected that synthesizing the logic needed to control these large arrays is too much for Openlane. 
+
+To fix this, I changed these large arrays to seperate clocked RAM modules and used a case statement for the ROM. To implement this, I had to change the way my program used these resources, so that the logic is delayed by a cycle to retrieve data from the arrays. 
+
+## Iteration #3: Even/Odd RAM, Dual Read Ports, and Clocked Hash Output
+
+For my third iteration, the parts of my simulation that took the most time were the extension of the schedule in the compression loop.
