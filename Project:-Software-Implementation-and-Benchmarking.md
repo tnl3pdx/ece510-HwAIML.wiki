@@ -51,6 +51,12 @@ In my later designs, I found that due to the 64-bit number that gets appended to
 ![image](https://github.com/user-attachments/assets/e77579a5-24be-448d-beec-ccb8887238ab)
 
 
+### Problem with Profiling Approach
+
+With my prior use of profiling, I used call graphs to determine the execution time of certain functions as seen in Part 2 of this [section](https://github.com/tnl3pdx/ece510-HwAIML/wiki/Project%3A-Software-Implementation-and-Benchmarking/_edit#profiling-the-bottleneck). I did not think of it much about the validity of these metrics, but after revisiting my profiling method, I found a major flaw. In the creation of these call graphs, these numbers seem to be inflated in comparison to the actual Cprofile .prof file provided. Using Snakeviz to view the .prof file, I see that the actual run time of a call to the hash function is around 11 us, which is 10 times faster than the supposedly correct average metric of 102.2 us for a 1015 message hash. 
+
+
+
 
 
 
