@@ -62,3 +62,10 @@ To fix this, I changed these large arrays to seperate clocked RAM modules and us
 ## Iteration #3: Even/Odd RAM, Dual Read Ports, and Clocked Hash Output
 
 For my third iteration, the parts of my simulation that took the most time were the extension of the schedule in the compression loop.
+
+
+
+## Iteration #4: Multi-Compression Loops
+
+
+>Create a controller that can task each compression loop with a block of 512 characters from the message controller's message buffer. The message controller should provide data to each loop, and continue to provide blocks to empty loops until all blocks have been processed. Make a control layer between the start logic for the compression loops so that when the message controller is done, it provides data with the appropriate start signal to the corresponding loop. When the hash value is done from a compression loop and is outputted, capture the addition of the output to the h values segmented evenly between each value. Change any logic elements as needed to implement the control logic.
