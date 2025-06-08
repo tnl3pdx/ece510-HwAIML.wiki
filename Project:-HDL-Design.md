@@ -57,7 +57,14 @@ I did some online searching for OpenRAM, and it seems to be a tool for creating 
 
 Instead of looking for options in the synthesis side, I wanted to see if I could optimize parts in my design. Going back to my code, I realized that I used a lot of large registers to hold things such as my message buffer array, message scheduler array, and my k-value ROM array. I suspected that synthesizing the logic needed to control these large arrays is too much for Openlane. 
 
-To fix this, I changed these large arrays to seperate clocked RAM modules and used a case statement for the ROM. To implement this, I had to change the way my program used these resources, so that the logic is delayed by a cycle to retrieve data from the arrays. 
+To fix this, I changed these large arrays to separate clocked RAM modules and used a case statement for the ROM. To implement this, I had to change the way my program used these resources, so that the logic is delayed by a cycle to retrieve data from the arrays. Most of the troubleshooting was done by hand with the assistance of an LLM, which is described here (ADD REFERENCE). 
+
+The design is layout out as a top module that instantiates the message controller and compression loop. 
+
+In the message controller, there is a message buffer module (msg_buf) that I changed to a clock RAM module as described before, and the controller module is responsible for taking in characters into the msg_buf array, appending a 1 to the message, and allocating 0s to the message buffer and leaving a section for the 64-bit integer that holds the total message length. The end result is a message block with a length that is a multiple of 512. 
+
+In the compression loop, it will see that the message controller is ready, and it will request data using an address to load in a chunk of data that consists of 16 32-bit values (512 bits) into its scheduler RAM module (w_ram). The compression loop will then use the 16 values to extend the schedule to reach a total of 64 32-bit values using some helper functions to compute new values, which complete a schedule. The compression loop then instantiates working variables using the initial hash values, and updates these working variables by obtaining the item in the schedule with the corresponding k-value stored in the k_rom module, computes some temporary values, and updates the working variables. At the end of the schedule, the working variables are added to the initial hash values, and if any other blocks need processing, the cycle starts again to process the remaining blocks. Once all blocks are finished, the final output is given through the concatenation of the hash values.
+
 
 ## Iteration #3: Even/Odd RAM, Dual Read Ports, and Clocked Hash Output
 
