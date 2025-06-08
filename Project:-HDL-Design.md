@@ -36,6 +36,14 @@ However, I found some problems with this implementation once I moved to simulati
 
 After a lot of manual troubleshooting with the assistance of an LLM, I was able to get a design that could produce the expected hash value.
 
+### HDL Design Layout for Iteration #1
+
+The design is layout out as a top module that instantiates the message controller and compression loop. 
+
+In the message controller, there is a message buffer register that I holds the entire message, and the controller module is responsible for taking in characters into the msg_buf register, appending a 1 to the message, and allocating 0s to the message buffer and leaving a section for the 64-bit integer that holds the total message length. The end result is a message block with a length that is a multiple of 512. 
+
+In the compression loop, it will see that the message controller is ready, and it will request data using an address to load in a chunk of data that consists of 16 32-bit values (512 bits) into a message register array. The compression loop will then use the 16 values to extend the schedule to reach a total of 64 32-bit values using some helper functions to compute new values, which complete a schedule. The compression loop then instantiates working variables using the initial hash values, and updates these working variables by obtaining the item in the schedule with the corresponding k-value stored in the k_rom register array, computes some temporary values, and updates the working variables. At the end of the schedule, the working variables are added to the initial hash values, and if any other blocks need processing, the cycle starts again to process the remaining blocks. Once all blocks are finished, the final output is given through the concatenation of the hash values.
+
 ## Iteration #2: Fixing array length
 
 After attempting synthesis with this design to see if I could get some useful metrics, I encountered some issues regarding routing congestion. Openlane seems to struggle a lot in this stage of the process, and I needed to find why this was happening. I asked the LLM the following prompt in my investigation:
@@ -57,22 +65,21 @@ I did some online searching for OpenRAM, and it seems to be a tool for creating 
 
 Instead of looking for options in the synthesis side, I wanted to see if I could optimize parts in my design. Going back to my code, I realized that I used a lot of large registers to hold things such as my message buffer array, message scheduler array, and my k-value ROM array. I suspected that synthesizing the logic needed to control these large arrays is too much for Openlane. 
 
-To fix this, I changed these large arrays to separate clocked RAM modules and used a case statement for the ROM. To implement this, I had to change the way my program used these resources, so that the logic is delayed by a cycle to retrieve data from the arrays. Most of the troubleshooting was done by hand with the assistance of an LLM, which is described here (ADD REFERENCE). 
+To fix this, I changed these large arrays to separate clocked RAM modules and used a case statement for the ROM. To implement this, I had to change the way my program used these resources, so that the logic is delayed by a cycle to retrieve data from the arrays. Most of the troubleshooting was done by hand with the assistance of an LLM, which is described here (ADD REFERENCE). By implementing these changes, I was able to synthesize my design with a max clock period of 15 ns.
 
-The design is layout out as a top module that instantiates the message controller and compression loop. 
+### HDL Design for Iteration #2
 
-In the message controller, there is a message buffer module (msg_buf) that I changed to a clock RAM module as described before, and the controller module is responsible for taking in characters into the msg_buf array, appending a 1 to the message, and allocating 0s to the message buffer and leaving a section for the 64-bit integer that holds the total message length. The end result is a message block with a length that is a multiple of 512. 
-
-In the compression loop, it will see that the message controller is ready, and it will request data using an address to load in a chunk of data that consists of 16 32-bit values (512 bits) into its scheduler RAM module (w_ram). The compression loop will then use the 16 values to extend the schedule to reach a total of 64 32-bit values using some helper functions to compute new values, which complete a schedule. The compression loop then instantiates working variables using the initial hash values, and updates these working variables by obtaining the item in the schedule with the corresponding k-value stored in the k_rom module, computes some temporary values, and updates the working variables. At the end of the schedule, the working variables are added to the initial hash values, and if any other blocks need processing, the cycle starts again to process the remaining blocks. Once all blocks are finished, the final output is given through the concatenation of the hash values.
+The major changes for Iteration #2 are that all register arrays are now replaced with clocked RAM/ROM modules to help with the congestion issues. The message buffer registers are now replaced using msg_buf, which is a 1W/1R 8x1024 RAM module, the message schedule register is replaced with a 1W/1R 32x64 RAM module, and the k-value registers are replaced with a lookup table using a case statement. 
 
 
 ## Iteration #3: Even/Odd RAM, Dual Read Ports, and Clocked Hash Output
 
-For my third iteration, the parts of my simulation that took the most time were the extension of the schedule in the compression loop.
+For my third iteration, the parts of my simulation that took the most time were the extension of the schedule in the compression loop. This section requires iterating 48 times to complete the 64-item array for the next stage of compression. In the algorithm, the calculations for the next item in the schedule require 4 items from the previous rows in the schedule. The issue is that the w_ram module only has 1 read port, so I need to do 4 read cycles to store into registers, and 1 cycle to compute and output as the next item in the schedule. To solve this, I implemented two things: duplication of the RAM and dual read ports. I noticed that the indices that are needed for extension consist of 2 odd and 2 even offsets from the current item. I realized that I could split the memory into two smaller w_rams of half size, one that holds even items nd the other that holds odd items of the schedule. The benefit of splitting gives me a second read port to do the reading in parallel. So this reduces the required number of clocks down to 3 from 5. 
 
-
+To reduce the required clocks to 2 per iteration, I also added a second read port to each RAM module. This allows for 4 reads of the message schedule in one clock cycle, which reduces the total clocks per iteration to 2 clocks (1 read clock and 1 compute clock).
 
 ## Iteration #4: Multi-Compression Loops
+
 
 
 >Create a controller that can task each compression loop with a block of 512 characters from the message controller's message buffer. The message controller should provide data to each loop, and continue to provide blocks to empty loops until all blocks have been processed. Make a control layer between the start logic for the compression loops so that when the message controller is done, it provides data with the appropriate start signal to the corresponding loop. When the hash value is done from a compression loop and is outputted, capture the addition of the output to the h values segmented evenly between each value. Change any logic elements as needed to implement the control logic.
