@@ -53,7 +53,20 @@ In my later designs, I found that due to the 64-bit number that gets appended to
 
 ### Problem with Profiling Approach
 
-With my prior use of profiling, I used call graphs to determine the execution time of certain functions as seen in Part 2 of this [section](https://github.com/tnl3pdx/ece510-HwAIML/wiki/Project%3A-Software-Implementation-and-Benchmarking/_edit#profiling-the-bottleneck). I did not think of it much about the validity of these metrics, but after revisiting my profiling method, I found a major flaw. In the creation of these call graphs, these numbers seem to be inflated in comparison to the actual Cprofile .prof file provided. Using Snakeviz to view the .prof file, I see that the actual run time of a call to the hash function is around 11 us, which is 10 times faster than the supposedly correct average metric of 102.2 us for a 1015 message hash. 
+With my prior use of profiling, I used call graphs to determine the execution time of certain functions as seen in Part 2 of this [section](https://github.com/tnl3pdx/ece510-HwAIML/wiki/Project%3A-Software-Implementation-and-Benchmarking/_edit#profiling-the-bottleneck). I did not think of it much about the validity of these metrics, but after revisiting my profiling method, I found a major flaw. In the creation of these call graphs, these numbers seem to be inflated in comparison to the actual Cprofile .prof file provided. Using Snakeviz to view the .prof file, I see that the actual run time of a call to the hash function is around 11 us, which is 10 times faster than the supposedly correct average metric of 102.2 us for a 1015 message hash.
+
+My solution to my profiling approach is to break down the message lengths per iteration of the hash function. By doing so, I can better visualize what exactly is going into the hash function. I asked the LLM to produce a message tracker class that could keep a total of the number of times the function is called, and also to keep a histogram of the iterations per category:
+
+>Add a container to keep track of message length values
+
+>Can you edit this class to save the results in a file?
+
+These two prompt provided a class that could provide me with details of the hash function which can be found [here](https://github.com/tnl3pdx/ece510-HwAIML/blob/main/challenges/challenge-9/sphincs_plus/spincspython/messagetracker.py). With that, I used the test.txt file to generate some data.
+
+![image](https://github.com/user-attachments/assets/03515dc4-be04-4d77-9370-9adcd0fd2d87)
+
+
+What was quite surprising was that a majority of the calls are for much smaller 64 and 80-character blocks. These equate to 2x512-bit message blocks, and 2 blocks is much faster to compute compared to the max 16 blocks.
 
 
 
