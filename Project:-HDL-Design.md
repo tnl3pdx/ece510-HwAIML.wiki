@@ -78,6 +78,8 @@ For my third iteration, the parts of my simulation that took the most time were 
 
 To reduce the required clocks to 2 per iteration, I also added a second read port to each RAM module. This allows for 4 reads of the message schedule in one clock cycle, which reduces the total clocks per iteration to 2 clocks (1 read clock and 1 compute clock).
 
+As for clock hash outputs, I had to change my output to be segmented since a 256-bit bus is somewhat difficult to do. The logic primarily required me to add a hash value and acknowledge signal from my compression loop to let the top module know when the hash is ready to be registered, and it begins to send out the data in 32-bit chunks. The reason for this was mainly for compatibility with SPI which mainly uses smaller-width buses such as 8, 16, and 32 bits.
+
 ## Iteration #4: Multi-Compression Loops
 
 With the previous iteration, I assumed that my hardware was in an okay position. But after finding out about my flaw with my profiling strategy, I saw that I needed to make my hardware even faster by nearly 5 times (considering my current max clock of 15 ns running a 1015 message test). To do this, I needed to look into using multiple compression loops. One part of the algorithm that should allow me to do this is that the addition of the initial hash value with the work variables should be a commutative operation. Thus, in theory, by adding more compression loops to compute all the blocks in parallel, I can achieve a much faster computation of the hash through parallelization. To do this, I asked the LLM to look at my current codebase with the following prompt:
