@@ -1,8 +1,8 @@
 [Back to Main Project Page](https://github.com/tnl3pdx/ece510-HwAIML/wiki/Project:-SPHINCS-Acceleration-via-SHA%E2%80%90256-HDL-Chiplet-Design)
 
-# Results and Findings
+# Metrics to Focus On
 
-I will mainly put my focus on the signing in the SPHINCS+ program. The reason why is that the signing stage is the longest out of all of the 3 stages. Creation of public/private keys and verifying that the signature is valid is much shorter in comparison to the signing stage, so this will be the main focus of the results breakdown. Based on my prior profiling of the project, several metrics need to be accounted for to determine the results of my implementation:
+I will mainly put my focus on the signing in the SPHINCS+ program. The reason is that the signing stage is the longest out of the 3 stages. Creation of public/private keys and verifying that the signature is valid is much shorter in comparison to the signing stage, so this will be the main focus of the results breakdown. These are the metrics needed to be accounted for to determine the results of my implementation:
 
 ### Software
 
@@ -16,6 +16,10 @@ I will mainly put my focus on the signing in the SPHINCS+ program. The reason wh
 
 - Max Clockable Frequency based on synthesis via OpenLane
 - Execution times for each unique message length (different numbers of message blocks will affect the execution time of a single call)
-- 
+- Communication cost between hardware and software layers
+
+# Results for Software
+
+Based on my prior profiling of the project, I found that the best 
 
 
