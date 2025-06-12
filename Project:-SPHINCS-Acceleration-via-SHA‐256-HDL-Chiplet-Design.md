@@ -48,5 +48,5 @@ In 2021, a SPHINCS+ co-processor was developed through an HDL implementation on 
 
 ## Improved V2 (Iteration #4) (Final)
 
-![image](https://github.com/user-attachments/assets/ee80b1fb-9ac9-44ed-962e-454608a0ca31)
+![image](https://github.com/user-attachments/assets/a1c7f7b2-386b-440d-9fd8-38b47c4004a3)
 
