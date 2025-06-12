@@ -37,7 +37,16 @@ In 2021, a SPHINCS+ co-processor was developed through an HDL implementation on 
 
 > Q. Berthet, A. Upegui, L. Gantel, A. Duc and G. Traverso, "An Area-Efficient SPHINCS+ Post-Quantum Signature Coprocessor," 2021 IEEE International Parallel and Distributed Processing Symposium Workshops (IPDPSW), Portland, OR, USA, 2021, pp. 180-187, doi: 10.1109/IPDPSW52791.2021.00034. keywords: {Distributed processing;Quantum computing;Embedded systems;Small satellites;Standardization;Hardware;Nanoscale devices;FPGA;SPHINCS+;post-quantum cryptography;hash-based signature schemes},
 
-# Block Diagram
+# Block Diagram for Various Iterations
 
-![image](https://github.com/user-attachments/assets/ac81ad3d-e899-4c82-9f8e-c290010f427b)
+## Original (Iteration #1 and #2)
+![image](https://github.com/user-attachments/assets/36577b29-98ef-4044-8759-1cfd2942c1c1)
+
+## Improved V1 (Iteration #3)
+
+![image](https://github.com/user-attachments/assets/3af5fc34-ff4e-45b4-b9ad-041dbeefd223)
+
+## Improved V2 (Iteration #4) (Final)
+
+![image](https://github.com/user-attachments/assets/ee80b1fb-9ac9-44ed-962e-454608a0ca31)
 
