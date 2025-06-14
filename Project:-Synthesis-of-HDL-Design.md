@@ -11,6 +11,6 @@ Currently, the address from the compression loop and message controller is not r
 
 ![image](https://github.com/user-attachments/assets/cd51ebfc-f744-45c7-b9ae-6d2af6ee58b1)
 
-It seemed that my current use of the read address is not ideal, as the behavior that I want my program to do is that when an address is applied by the 
+It seemed that my current use of the read address is not ideal, as the behavior that I want my program to do is that when an address is applied, it gets the data right away. To fix this, I had to register the 
 
 # Trying Out OpenRAM
