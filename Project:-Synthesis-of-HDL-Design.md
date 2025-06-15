@@ -13,6 +13,8 @@ The image below is what the 15 ns synthesis looked like.
 
 From these images, there were some things I noticed with synthesis. I still had many setup violations in my synthesis, but OpenLane still was able to complete the flow and provide source files. This is what my design looks like using layout:
 
+![image](https://github.com/user-attachments/assets/375e515d-b703-4394-bd9d-a0900476bfe8)
+
 
 ## Congestion Issues with Iteration #1/#2
 
