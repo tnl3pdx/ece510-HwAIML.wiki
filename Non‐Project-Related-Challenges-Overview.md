@@ -23,5 +23,3 @@ This challenge focused on learning how to use LLMs to create 3 programs based on
 
 This challenge consisted of 3 different challenges that are related to each other. The main topic of this challenge was to create a perceptron in Python that uses a sigmoid activation function. The goal was to model an XOR and a NAND gate using a single perceptron and a multi-layer perceptron network. The program should also visualize the line of the perceptron/perceptron network using a 2D visual.
 
-## Challenge 10/11
-The goal of this challenge was to use Q-learning to optimize the Frozen Lake problem by profiling the program to find the bottleneck and creating an HDL implementation to improve the bottleneck with the help of an LLM. The other half of the challenge is to ask the LLM to optimize the algorithm using a GPU and compare the pure-Python and GPU-accelerated versions.
