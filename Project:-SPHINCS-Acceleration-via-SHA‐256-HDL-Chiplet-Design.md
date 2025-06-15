@@ -25,6 +25,8 @@ This menu provides navigation to each component of the project:
 
 ## [Final Results and Performance Metrics](https://github.com/tnl3pdx/ece510-HwAIML/wiki/Project:-Final-Results-and-Performance-Metrics)
 
+## [Final Thoughts](https://github.com/tnl3pdx/ece510-HwAIML/wiki/Project:-Final-Thoughts)
+
 Note: for codesign and iterative approach, this is addressed across the first 3 sections.
 
 # What is SPHINCS+?
