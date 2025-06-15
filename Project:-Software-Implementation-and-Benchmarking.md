@@ -65,6 +65,10 @@ These two prompt provided a class that could provide me with details of the hash
 
 ![image](https://github.com/user-attachments/assets/03515dc4-be04-4d77-9370-9adcd0fd2d87)
 
+In addition, I tested this with a much larger file that I had in hand, which is the size of 1 GB. This produced a very similar count as the small test.txt file:
+
+![image](https://github.com/user-attachments/assets/f4da42a1-0b50-4e3f-8df5-3fc21e621b32)
+
 
 What was quite surprising was that a majority of the calls are for much smaller 64 and 80-character blocks. These equate to 2x512-bit message blocks, and 2 blocks is much faster to compute compared to the max 16 blocks.
 
