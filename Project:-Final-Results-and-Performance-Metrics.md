@@ -45,6 +45,14 @@ For individual execution times for each message length type, these were the simu
 
 ![image](https://github.com/user-attachments/assets/a40de5de-994a-43a4-91f9-cda204806e80)
 
+### Percentage Differences between Iterations
+
+For a 1015 message test, these are the following execution times for each iteration of this project.
+
+![image](https://github.com/user-attachments/assets/d2533700-a072-45a3-8363-69b9c1dc1011)
+
+From Iteration #1/#2 to #3, this was a 36.75% reduction in execution time. From Iteration #3 to #4, this was a 43.09% reduction in execution time. From Iteration #1/#2 to #4, this was a 64.01% reduction in execution time.
+
 ## Communication Time
 For the communication time between HW and SW, this was modeled using an SPI bus, which sends 8 bits from the controller to the peripheral, and 32 bits from the peripheral to the controller. This was tested using cocotb, which can be found in [Challenge 25](https://github.com/tnl3pdx/ece510-HwAIML/tree/main/challenges/challenge-25). In total, the latency and throughput of this SPI setup were 0.705 us and 22695.04 kbps.
 
