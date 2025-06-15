@@ -15,6 +15,12 @@ Currently, the address from the compression loop and message controller is not r
 
 ![image](https://github.com/user-attachments/assets/cd51ebfc-f744-45c7-b9ae-6d2af6ee58b1)
 
-After I fixed those issues as described in this section, I was able to maintain the 15 ns clock in my next synthesis via OpenLane. 
+After I fixed those issues as described in this [section](https://github.com/tnl3pdx/ece510-HwAIML/wiki/Project:-Synthesis-of-HDL-Design#circular-errors-for-iteration-4), I was able to maintain the 15 ns clock in my next synthesis via OpenLane. 
 
 # Trying Out OpenRAM
+[OpenRAM](https://github.com/VLSIDA/OpenRAM) was a tool that I found through researching solutions for my congestion problems, described in this [section](https://github.com/tnl3pdx/ece510-HwAIML/wiki/Project%3A-Synthesis-of-HDL-Design/_edit#congestion-issues-with-iteration-12). I spent a good amount of time trying the tool out, but found some issues with it. For the things that were working, I was able to create a RAM macro using the provided configurations on their repository. However, I found these problems during my use of the tool:
+- Documentation of the tool is very little, and only covers the bare minimum of starting a design.
+- The tool's ROM feature is still in development, so I can not use it to replace my k-rom module.
+- Custom configurations seem to fail, where only the provided configs work.
+
+After looking around for some answers to my problems, I found that the repository is not being funded at the moment, so the tool has many issues. Thus, I decided not to go down this route and switched over to the solution described [here](https://github.com/tnl3pdx/ece510-HwAIML/wiki/Project%3A-Synthesis-of-HDL-Design/_edit#congestion-issues-with-iteration-12).
