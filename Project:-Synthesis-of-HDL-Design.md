@@ -3,11 +3,20 @@
 
 # OpenLane 2 Experience
 
+I was able to synthesize my design using OpenLane at 15 ns. I tried to get down to 10 ns, but the OpenLane synthesis failed due to some timing violations when using the faster clock. The image below is what the 10 ns synthesis looked like. From this image, there were some things I noticed
+
+![image](https://github.com/user-attachments/assets/78c655ca-3fb0-429b-a76a-a03334a0777d)
+
+The image below is what the 15 ns synthesis looked like.
+
+![image](https://github.com/user-attachments/assets/be580ec0-d174-4d39-a9fe-53202b008ab9)
+
+From these images, there were some things I noticed with synthesis. I still had many setup violations in my synthesis, but OpenLane still was able to complete the flow and provide source files. This is what my design looks like using layout:
+
+
 ## Congestion Issues with Iteration #1/#2
 
 During my initial iterations of the HDL implementation, I was able to get it to a point where my simulation worked, so that I could start synthesizing. However, it would always stop at the routing stage of the OpenLane process. I took a look back at my code, and I found that I had a major oversight, being that I initiated the large memory arrays such as my k-value ROM, message schedule, and message buffer as simply large registers that do not have a clock. I had a suspicion that these were the cause of my OpenLane difficulties. As described in this [section](https://github.com/tnl3pdx/ece510-HwAIML/wiki/Project:-HDL-Design#iteration-2-fixing-array-length), I was able to fix many of my routing problems after implementing the clocked RAM modules. 
-
-With these problems resolved, I was able to produce a design with a 15 ns clock. I tried to get down to 10 ns, but the OpenLane synthesis failed due to some timing violations when using the faster clock.
 
 ## Circular Errors for Iteration #4
 
