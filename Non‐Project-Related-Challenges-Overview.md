@@ -12,8 +12,6 @@ The following challenges are shown here:
 - [Challenge 6](https://github.com/tnl3pdx/ece510-HwAIML/tree/main/challenges/challenge-6_7_8) 
 - [Challenge 7](https://github.com/tnl3pdx/ece510-HwAIML/tree/main/challenges/challenge-6_7_8)  
 - [Challenge 8](https://github.com/tnl3pdx/ece510-HwAIML/tree/main/challenges/challenge-6_7_8)  
-- [Challenge 10](https://github.com/tnl3pdx/ece510-HwAIML/tree/main/challenges/challenge-10_11) (WIP)
-- [Challenge 11](https://github.com/tnl3pdx/ece510-HwAIML/tree/main/challenges/challenge-10_11) (WIP)
 
 # Description of Challenges
 
