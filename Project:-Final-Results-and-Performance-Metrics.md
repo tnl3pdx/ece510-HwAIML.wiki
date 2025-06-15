@@ -17,9 +17,17 @@ I will mainly put my focus on the signing in the SPHINCS+ program. The reason is
 - Max Clockable Frequency based on synthesis via OpenLane
 - Execution times for each unique message length (different numbers of message blocks will affect the execution time of a single call)
 - Communication cost between hardware and software layers
+- Verification metric using cocotb
 
 # Results for Software
 
-Based on my prior profiling of the project, I found that the best 
+Based on my prior profiling of the project, I found that
+
+(Show profiling results)
+
+
+# Results for Hardware
+
+Using my results from 
 
 
