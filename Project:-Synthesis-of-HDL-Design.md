@@ -11,10 +11,11 @@ The image below is what the 15 ns synthesis looked like.
 
 ![image](https://github.com/user-attachments/assets/be580ec0-d174-4d39-a9fe-53202b008ab9)
 
-From these images, there were some things I noticed with synthesis. I still had many setup violations in my synthesis, but OpenLane still was able to complete the flow and provide source files. This is what my design looks like using layout:
+From these images, there were some things I noticed with synthesis. I still had many setup violations in my synthesis, but OpenLane still was able to complete the flow and provide source files. This is what my design looks like using klayout:
 
 ![image](https://github.com/user-attachments/assets/375e515d-b703-4394-bd9d-a0900476bfe8)
 
+The produced design is quite messy, as no hardening strategies, such as making macros, were used. 
 
 ## Congestion Issues with Iteration #1/#2
 
