@@ -65,7 +65,7 @@ I did some online searching for OpenRAM, and it seems to be a tool for creating 
 
 Instead of looking for options in the synthesis side, I wanted to see if I could optimize parts in my design. Going back to my code, I realized that I used a lot of large registers to hold things such as my message buffer array, message scheduler array, and my k-value ROM array. I suspected that synthesizing the logic needed to control these large arrays is too much for Openlane. 
 
-To fix this, I changed these large arrays to separate clocked RAM modules and used a case statement for the ROM. To implement this, I had to change the way my program used these resources, so that the logic is delayed by a cycle to retrieve data from the arrays. Most of the troubleshooting was done by hand with the assistance of an LLM, which is described here (ADD REFERENCE). By implementing these changes, I was able to synthesize my design with a max clock period of 15 ns.
+To fix this, I changed these large arrays to separate clocked RAM modules and used a case statement for the ROM. To implement this, I had to change the way my program used these resources, so that the logic is delayed by a cycle to retrieve data from the arrays. Most of the troubleshooting was done by hand with the assistance of an LLM, which is described [here](https://docs.google.com/document/d/15rJek2jTtKhXZU0HCryxkXXs-n1SXimcsmbNvpv0lQ8/edit?tab=t.0). By implementing these changes, I was able to synthesize my design with a max clock period of 15 ns.
 
 ### HDL Design for Iteration #2
 
