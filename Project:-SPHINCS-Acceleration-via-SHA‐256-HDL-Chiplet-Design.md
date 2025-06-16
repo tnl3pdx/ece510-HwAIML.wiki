@@ -9,9 +9,9 @@ The goal of this project is to design and test a chiplet design for SHA-256 hash
 - Apply co-design and an iterative approach to improve the design throughout the term
 - Evaluate the performance of the final system (SW + HW + communication) and provide evidence that the HW implementation is faster than the SW implementation.
 
-This wiki will address the requirements listed above. For additional documentation, I also made a page for my condensed documentation from the challenges, which may be referenced in this page.
+This wiki will address the requirements listed above. For additional documentation of some of the parts of the project that were not used, I placed them on this page.
 
-[To Additional Project Documentation](https://github.com/tnl3pdx/ece510-HwAIML/wiki/Project-Documentation-Overview)
+[To Additional Project Documentation](https://github.com/tnl3pdx/ece510-HwAIML/wiki/Project:-Challenge-Documentation-Overview)
 
 # Project Sections
 
