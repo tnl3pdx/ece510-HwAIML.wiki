@@ -32,7 +32,7 @@ As for the testbench, I asked the LLM the following prompt:
 
 > Generate me a testbench to test my SHA256 module in SystemVerilog that takes an example string and passes each character of the string to the SHA256 dut every clock with the data valid signal asserted. Once the end of the string is reached, signal the end of file signal high. Keep cycling until the hash_valid signal is asserted high and save the data outputted from the dut 
 
-However, I found some problems with this implementation once I moved to simulation, which is detailed in my log (ADD REFERENCE). 
+However, I found some problems with this implementation once I moved to simulation, which is detailed in my log: [Link](https://docs.google.com/document/d/1TXhw_uN92E7qQL4AKYyvfFJKGBJSrO0QV7ZzP2ZYrUA/edit?usp=sharing). 
 
 After a lot of manual troubleshooting with the assistance of an LLM, I was able to get a design that could produce the expected hash value.
 
