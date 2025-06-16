@@ -35,3 +35,5 @@ To start, I asked my LLM about how I could set this up to see if this could be a
 **Can you provide me with a Python program that initializes a gymnasium environment for car racing, trains the model with a parameterized timestep, and outputs the agent binary in the same directory?**
 
 ![image](https://github.com/user-attachments/assets/82a12476-4cb8-4f45-9637-f5420bdb6680)
+
+The major issue with this workload is that training takes a long time for testing, and also trying to work with a library like gymnasium is difficult once I get to profiling. Thus, I moved to the next idea, which was my SHA-256 accelerator.
