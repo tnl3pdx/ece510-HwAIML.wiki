@@ -1,6 +1,6 @@
 [Back to Main Project Page](https://github.com/tnl3pdx/ece510-HwAIML/wiki/Project:-SPHINCS-Acceleration-via-SHA%E2%80%90256-HDL-Chiplet-Design)
 # Related Challenges
-The following challenges related to this project are listed below. In each directory, a README addresses the goal of each challenge, and the logs from these challenges have been organized in this wiki:
+The following challenges related to this project are listed below. In each directory, a README addresses the goal of each challenge, and the logs from these challenges have been merged into this wiki:
 
 1. Challenge 9
 1. Challenge 12
@@ -30,17 +30,8 @@ After talking with Prof. Teuscher about the problems I was facing, he recommende
 
 After my first failed attempt in my first iteration, I still wanted to do a project related to some kind of ML workload using reinforcement learning. I knew that I had to scale down my project when I saw that RL-based car driving could be a good candidate. OpenAI has a powerful library of environments packaged in their library called Gymnasium.
 
-To start, I asked my LLM about
+To start, I asked my LLM about how I could set this up to see if this could be a good project to do:
 
 **Can you provide me with a Python program that initializes a gymnasium environment for car racing, trains the model with a parameterized timestep, and outputs the agent binary in the same directory?**
 
-![image](https://github.com/user-attachments/assets/7ac31ef8-6f99-498c-9c8f-99f30f697591)
-
-
-### Profiling
-
-During my iteration with RL PCB, I wanted to start finding ways to profile my program. To do this, I asked my LLM the following prompt:
-
-**How can you profile a program that starts using a shell script that calls other Python programs? I want to make a Python program to be able to elapse time and profile the programs executed under the shell script.**
-
-The program that was produced was not something I kept 
+![image](https://github.com/user-attachments/assets/82a12476-4cb8-4f45-9637-f5420bdb6680)
